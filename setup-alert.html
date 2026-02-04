@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert Sound Setup - MicroSaver</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f8fafc;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .important {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⚠️ Alert Sound Setup Required</h1>
+        <p>Welcome to MicroSaver! Before you can use the experiment timer, you need to add an alert sound file.</p>
+
+        <div class="important">
+            <strong>🔔 REQUIRED:</strong> The timer feature needs an <code>alert.mp3</code> file to play a 15-second
+            alert when experiments complete.
+        </div>
+
+        <h2>📥 How to Add Alert Sound</h2>
+
+        <h3>Option 1: Download Free Alert Sound</h3>
+        <p>Visit one of these websites to download a free alert sound:</p>
+        <ul>
+            <li><a href="https://freesound.org/search/?q=alert" target="_blank">Freesound.org</a> - Free sound effects
+                (requires free account)</li>
+            <li><a href="https://www.zapsplat.com/sound-effect-category/alarms-and-sirens/"
+                    target="_blank">Zapsplat.com</a> - Free alerts and alarms</li>
+            <li><a href="https://pixabay.com/sound-effects/search/alert/" target="_blank">Pixabay</a> - Free sound
+                effects</li>
+            <li><a href="https://mixkit.co/free-sound-effects/alarm/" target="_blank">Mixkit</a> - Free alarm sounds
+            </li>
+        </ul>
+
+        <h3>Option 2: Use Your Own Sound</h3>
+        <p>You can use any MP3 file you like. The application will loop it for exactly 15 seconds.</p>
+
+        <h3>🔧 Installation Steps</h3>
+        <ol>
+            <li>Download or select an MP3 file</li>
+            <li>Rename it to exactly: <code>alert.mp3</code></li>
+            <li>Place it in the same folder as <code>index.html</code></li>
+            <li>Refresh this page or <a href="index.html">click here to open MicroSaver</a></li>
+        </ol>
+
+        <div class="success">
+            <strong>✅ Sound Behavior:</strong>
+            <ul style="margin: 10px 0 0 0;">
+                <li>Plays automatically when timer reaches 00:00:00</li>
+                <li>Loops continuously for EXACTLY 15 seconds</li>
+                <li>Stops automatically after 15 seconds</li>
+                <li>Experiment data is saved after sound completes</li>
+            </ul>
+        </div>
+
+        <h2>🎵 Recommended Sound Characteristics</h2>
+        <ul>
+            <li><strong>Duration:</strong> Any length (will loop for 15 seconds)</li>
+            <li><strong>Volume:</strong> Clear and audible in lab environment</li>
+            <li><strong>Type:</strong> Beep, chime, bell, or alarm sound</li>
+            <li><strong>Format:</strong> MP3 (most compatible)</li>
+        </ul>
+
+        <div class="warning">
+            <strong>⚠️ Note:</strong> Without <code>alert.mp3</code>, the timer will still work, but you'll only see a
+            visual "TIME UP!" message without sound.
+        </div>
+
+        <h2>📁 File Structure</h2>
+        <p>Your MicroSaver folder should look like this:</p>
+        <pre><code>MicoSaver 2.0/
+├── index.html
+├── style.css
+├── app.js
+├── db.js
+├── alert.mp3        ← ADD THIS FILE
+├── setup-alert.html (this file)
+└── README.md</code></pre>
+
+        <a href="index.html" class="btn">Launch MicroSaver</a>
+    </div>
+</body>
+
+</html>

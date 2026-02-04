@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description"
+        content="MicroSaver - A Smart Lab Assistant for Students. Calculate media preparation and track experiments with timer alerts.">
+    <meta name="theme-color" content="#3d9991">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MicroSaver">
+
+    <title>MicroSaver - Smart Lab Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">🔬 MicroSaver</h1>
+            <p class="app-subtitle">A Smart Lab Assistant for Students</p>
+        </header>
+
+        <!-- Media Preparation Calculator Section -->
+        <section class="card" id="calculator-section">
+            <h2 class="section-title">📊 Media Calculator</h2>
+            <p class="section-description">Calculate media requirements based on your bottle concentration</p>
+
+            <form id="media-calculator-form" class="calculator-form">
+                <!-- Input Fields in a Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bottle-grams" class="form-label">Grams (as written on bottle)</label>
+                        <input type="number" id="bottle-grams" class="form-input" step="0.01" placeholder="e.g., 25"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bottle-volume" class="form-label">Volume (ml, as written on bottle)</label>
+                        <input type="number" id="bottle-volume" class="form-input" step="0.01" placeholder="e.g., 100"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volume-per-tube" class="form-label">Required Volume per Test Tube (ml)</label>
+                        <input type="number" id="volume-per-tube" class="form-input" step="0.01" placeholder="e.g., 8"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="number-of-tubes" class="form-label">Number of Test Tubes</label>
+                        <input type="number" id="number-of-tubes" class="form-input" step="1" min="1"
+                            placeholder="e.g., 9" required>
+                    </div>
+                </div>
+
+                <!-- Media Type Selection -->
+                <div class="form-group">
+                    <label for="media-type" class="form-label">Media Type</label>
+                    <select id="media-type" class="form-input" required>
+                        <option value="">Select Media Type</option>
+                        <option value="LB Broth" selected>LB Broth</option>
+                        <option value="Agar">Agar</option>
+                        <option value="MacConkey Agar">MacConkey Agar</option>
+                        <option value="Lactose">Lactose</option>
+                        <option value="Fructose">Fructose</option>
+                        <option value="Glucose">Glucose</option>
+                        <option value="EMB Agar">EMB Agar</option>
+                        <option value="MSA (Mannitol Salt Agar)">MSA (Mannitol Salt Agar)</option>
+                        <option value="PEA (Phenylethyl Alcohol Agar)">PEA (Phenylethyl Alcohol Agar)</option>
+                        <option value="Other">Other (Specify below)</option>
+                    </select>
+                </div>
+
+                <!-- Custom Media Name (shown when "Other" is selected) -->
+                <div class="form-group" id="custom-media-group" style="display: none;">
+                    <label for="custom-media-name" class="form-label">Enter Media Name</label>
+                    <input type="text" id="custom-media-name" class="form-input" placeholder="e.g., Custom Agar">
+                </div>
+
+                <!-- Calculate Button -->
+                <button type="submit" class="btn btn-primary">Calculate</button>
+            </form>
+
+            <!-- Results Display -->
+            <div id="calculation-results" class="results-container" style="display: none;">
+                <h3 class="results-title">Bulk Flask Preparation</h3>
+                <ul class="results-instructions">
+                    <li>Weigh <strong id="result-total-grams">0.00 g</strong> of <strong
+                            id="result-media-name">Media</strong></li>
+                    <li>Make up the volume to <strong id="result-total-volume">0.00 ml</strong> with distilled water
+                    </li>
+                    <li>Dispense <strong id="result-volume-per-tube">0.00 ml</strong> per test tube (<strong
+                            id="result-grams-per-tube">0.00 g per tube</strong>)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Experiment Timer Section -->
+        <section class="card" id="timer-section">
+            <h2 class="section-title">⏱️ Experiment Timer</h2>
+            <p class="section-description">Track experiments with 15-second sound alert</p>
+
+            <form id="timer-form" class="timer-form">
+                <!-- Experiment Title -->
+                <div class="form-group">
+                    <label for="experiment-title" class="form-label">Experiment Title</label>
+                    <input type="text" id="experiment-title" class="form-input"
+                        placeholder="e.g., Bacterial Growth Study" required>
+                </div>
+
+                <!-- Start Time (Auto-filled, display only) -->
+                <div class="form-group">
+                    <label class="form-label">Start Time (Current Time)</label>
+                    <div class="time-display" id="current-time-display">
+                        Loading current time...
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <div class="time-picker-12">
+                        <input type="number" id="duration-hours" class="time-input" min="0" max="23" placeholder="HH"
+                            value="0">
+                        <span class="time-label">hours</span>
+                        <input type="number" id="duration-minutes" class="time-input" min="0" max="59" placeholder="MM"
+                            value="0">
+                        <span class="time-label">minutes</span>
+                    </div>
+                </div>
+
+                <!-- Alert Reliability Note -->
+                <div class="alert-note">
+                    💡 <strong>Tip:</strong> Timer continues running in the background. For reliable alerts, keep
+                    MicroSaver open or install it as an app. Sound
+                    may not play if your device is in sleep mode.
+                </div>
+
+                <!-- Start Timer Button -->
+                <button type="submit" class="btn btn-secondary">Start Timer</button>
+            </form>
+
+            <!-- Timer Display -->
+            <div id="timer-display" class="timer-display" style="display: none;">
+                <h3 class="timer-experiment-title" id="timer-experiment-title"></h3>
+                <div class="timer-countdown" id="timer-countdown">00:00:00</div>
+                <p class="timer-status" id="timer-status">Timer running...</p>
+                <button id="stop-timer-btn" class="btn btn-primary">Stop Timer</button>
+            </div>
+        </section>
+
+        <!-- History Table Section -->
+        <section class="card" id="history-section">
+            <h2 class="section-title">📋 Experiment History</h2>
+
+            <!-- History Action Buttons -->
+            <div class="history-actions">
+                <button id="export-history-btn" class="btn btn-primary" onclick="exportHistory()">
+                    📥 Export History
+                </button>
+                <button id="clear-history-btn" class="btn btn-danger" onclick="confirmClearHistory()">
+                    🗑️ Clear History
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="history-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>TITLE</th>
+                            <th>START TIME</th>
+                            <th>END TIME</th>
+                            <th>DURATION (MIN)</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr>
+                            <td colspan="6" class="no-data">No experiments recorded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div class="history-cards" id="history-cards">
+                <div class="no-data-card">No experiments recorded yet</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © 2026 Prajwal M • MicroSaver
+        </footer>
+    </div>
+
+    <!-- Audio Element for Alert -->
+    <audio id="alert-sound" preload="auto">
+        <source src="alert.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- jsPDF Library for PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.error('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

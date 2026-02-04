@@ -1,0 +1,20 @@
+ALERT SOUND FILE REQUIRED
+=========================
+
+This application requires an alert.mp3 file for the experiment timer feature.
+
+PLEASE ADD: alert.mp3
+
+Where to get free alert sounds:
+1. https://freesound.org/search/?q=alert
+2. https://www.zapsplat.com/sound-effect-category/alarms-and-sirens/
+3. https://pixabay.com/sound-effects/search/alert/
+4. https://mixkit.co/free-sound-effects/alarm/
+
+Instructions:
+1. Download any MP3 alert/alarm sound
+2. Rename it to: alert.mp3
+3. Place it in this folder (same location as index.html)
+4. Refresh the browser
+
+The sound will play for exactly 15 seconds when the timer completes.
